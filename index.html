@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mukk's HVAC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Mukk's HVAC: 24-hour heating, furnace, boiler and air conditioning service in Streamwood, Illinois and across Chicagoland. Call 224-555-5767.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a local trade business: direct, sturdy, like the lettering on a service van
+   IDEA the company's own logo and job photos carry the page; nothing illustrated or invented
+   PICTURE the owner's real before-and-after work, starting with the boiler re-pipe in the hero
+   COLOUR one fixed high-contrast palette from the logo: navy #01173d, white, flame orange (buttons use #c43c00 so white text passes 4.5:1)
+   TYPE Barlow Condensed 800 uppercase (matches the logo's heavy lettering) + Barlow
+   LAYOUT laptop: navy hero with copy left, real photo right; phone: logo, headline, call buttons, photo */
+:root{color-scheme:light;--navy:#01173d;--navy2:#0a2a5e;--blue:#005cb8;--flame:#f04e01;--btn:#c43c00;--btnHover:#a83300;--ink:#01173d;--text:#1d2939;--muted:#3b475c;--line:#c9d2e0;--grey:#f1f4f8;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(44px,6vw,84px)}
+.wrap{max-width:1200px;margin-inline:auto}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:.005em;margin:0;color:var(--ink)}
+h1{font-size:clamp(42px,5.6vw,68px)}
+h2{font-size:clamp(34px,4vw,50px)}
+h3{font-size:24px;line-height:1.1}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:6px;font:700 18px/1 Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.call{background:var(--btn);color:#fff}
+.btn.call:hover{background:var(--btnHover)}
+.btn.line{border-color:var(--navy);color:var(--navy);background:#fff}
+.btn.line:hover{background:var(--navy);color:#fff}
+.btn.onnavy{border-color:#fff;color:#fff;background:transparent}
+.btn.onnavy:hover{background:#fff;color:var(--navy)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.util{background:var(--navy);color:#fff;font-weight:600;font-size:15px}
+.util .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-block:8px}
+.util a{text-decoration:none;color:#fff}
+.util b{color:#ffb38a;font-weight:700}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#fff;border-bottom:3px solid var(--navy)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#fff;z-index:21}
+header.top .wrap{display:flex;align-items:center;gap:24px;padding-block:10px}
+.logo img{height:clamp(52px,6vw,72px);width:auto}
+nav.links{display:flex;gap:26px;margin-left:auto;font-weight:700;font-size:17px;color:var(--navy)}
+nav.links a{text-decoration:none;padding-block:6px;border-bottom:3px solid transparent}
+nav.links a:hover{border-bottom-color:var(--flame)}
+header .btn{min-height:48px;font-size:17px;padding:0 18px}
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{color:#fff}
+.hero h1 span{color:#ff8a4c}
+.hero .lede{font-size:19px;margin-top:18px;color:#e6ecf5;max-width:32em}
+.hero .phone{display:block;margin-top:26px;font:800 clamp(40px,5vw,58px)/1 "Barlow Condensed",sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.hero .phone small{display:block;font:600 15px/1.4 Barlow,sans-serif;color:#c9d6ea;margin-bottom:6px;text-transform:none}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.photo{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:1672/941;width:100%;border:4px solid #fff;margin:0}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;background:var(--navy);color:#fff;font-weight:600;font-size:15px;padding:10px 14px}
+.facts{background:var(--btn);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;padding-block:20px}
+.facts div{display:flex;align-items:center;gap:12px;font:800 22px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.facts svg{width:30px;height:30px;flex:none}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:34px}
+.intro p{color:var(--muted);font-size:18px}
+.svc-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--navy)}
+.svc-list article{padding:26px 24px 28px 0;border-bottom:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.svc-list article:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.svc-list svg{width:36px;height:36px;color:var(--btn)}
+.svc-list p{color:var(--muted)}
+.work{background:var(--grey)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pair{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:12px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shot{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:3/4;background:var(--grey)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot b{position:absolute;left:0;top:0;background:var(--navy);color:#fff;font:800 16px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;padding:8px 12px}
+.shot.after b{background:var(--btn)}
+.pair figcaption{padding:2px 6px 6px}
+.pair figcaption h3{font-size:24px}
+.pair figcaption p{color:var(--muted);margin-top:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center}
+.wide .shot{aspect-ratio:3/2}
+.area{background:var(--navy);color:#fff}
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.area h2{color:#fff}
+.area p{color:#e6ecf5;margin-top:14px;font-size:18px}
+.towns{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.towns li{font:700 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;padding:14px 0;border-bottom:1px solid #2c4675;display:flex;align-items:center;gap:10px}
+.towns li::before{content:"";width:10px;height:10px;background:var(--flame);flex:none}
+.towns li.home{color:#ffb38a}
+.forms .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:#fff;border:2px solid var(--navy);border-radius:8px;padding:clamp(20px,3vw,34px)}
+.panel>p{color:var(--muted);margin:10px 0 22px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+label{font-weight:700;font-size:16px;color:var(--navy)}
+label i{color:var(--btn);font-style:normal}
+input,select,textarea{font:inherit;font-size:16px;color:var(--text);background:#fff;border:2px solid #8a97ad;border-radius:6px;padding:11px 12px;width:100%}
+input::placeholder,textarea::placeholder{color:#5b6679}
+textarea{min-height:110px;resize:vertical}
+input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:var(--btn)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;border:2px solid #8a97ad;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+.chips input{width:auto;margin:0;accent-color:var(--navy)}
+.chips label:has(input:checked){border-color:var(--navy);background:var(--navy);color:#fff}
+form .btn{grid-column:1/-1;justify-self:start}
+.done{border:2px solid var(--navy);background:var(--grey);border-radius:6px;padding:18px;display:grid;gap:8px}
+.note{font-size:15px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding-block:14px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;font-size:18px;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--btn)}
+details[open] summary::after{content:"\2013"}
+details p{color:var(--muted);margin-top:8px}
+.ask{margin-top:28px}
+.close{background:var(--btn);color:#fff}
+.close .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.close h2{color:#fff}
+.close a{font:800 clamp(40px,5.4vw,64px)/1 "Barlow Condensed",sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+footer{background:var(--navy);color:#e6ecf5;font-size:16px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:28px}
+footer strong{display:block;color:#fff;font:800 20px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-bottom:8px}
+footer a{color:#fff}
+.flogo{display:inline-block;background:#fff;border-radius:6px;padding:8px 12px;margin-bottom:12px}
+.flogo img{height:64px;width:auto}
+.callbar{display:none}
+@media(max-width:960px){nav.links{display:none}header .btn{margin-left:auto}.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-list{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-list article,.svc-list article:not(:nth-child(3n+1)){padding:24px 20px 24px 0;border-left:0}.svc-list article:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}}
+@media(max-width:860px){.hero .wrap,.intro,.area .wrap,.forms .wrap,.wide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.util .wrap{justify-content:center}.util .hide-s{display:none}header .btn .t{display:none}form{grid-template-columns:minmax(0,1fr)}.pairs,.svc-list,.towns{grid-template-columns:minmax(0,1fr)}.svc-list article:nth-child(n){padding:20px 0;border-left:0}footer .wrap{grid-template-columns:minmax(0,1fr)}.facts div{font-size:19px}.callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:3px solid var(--navy)}.callbar .btn{flex:1;min-height:52px;font-size:17px;padding:0 10px}body{padding-bottom:80px}}
+[hidden]{display:none!important}
+</style>
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+</svg>
+
+<div class="util pad"><div class="wrap"><span><b>Open 24 hours</b> for heating and A/C emergencies</span><span class="hide-s">Licensed in Illinois. Serving Streamwood and Chicagoland.</span></div></div>
+
+<header class="top pad">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/logo.png" alt="Mukk's HVAC, Streamwood, Illinois" width="151" height="72"></a>
+    <nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#area">Service area</a><a href="#quote">Free quote</a><a href="#faq">Questions</a></nav>
+    <a class="btn call" href="tel:+12245555767" aria-label="Call 224-555-5767"><svg><use href="#i-phone"/></svg><span class="t">224-555-5767</span></a>
+  </div>
+</header>
+
+<section class="hero band pad" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Heating and air conditioning in <span>Streamwood, IL</span></h1>
+      <p class="lede">Furnaces, boilers and A/C repaired, replaced and maintained by Mukk's HVAC. We're open 24 hours, so call when your heat or cooling goes out.</p>
+      <a class="phone" href="tel:+12245555767"><small>Call us any time</small>224-555-5767</a>
+      <div class="cta">
+        <a class="btn call" href="tel:+12245555767"><svg><use href="#i-phone"/></svg>Call now</a>
+        <a class="btn onnavy" href="#quote">Get a free quote</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="img/van.jpg" alt="Mukk's HVAC service van: heating and air conditioning, 24 hour emergency service, 224-555-5767" width="1600" height="900">
+    </figure>
+  </div>
+</section>
+
+<div class="facts pad" aria-label="Why call Mukk's HVAC">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open 24 hours</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Licensed in Illinois</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 3 2.5 3 4"/></svg>Heating and cooling</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Serving Chicagoland</div>
+  </div>
+</div>
+
+<section class="band pad" id="services">
+  <div class="wrap">
+    <div class="intro">
+      <h2>What we do</h2>
+      <p>From a furnace that won't light to a new central air system. Not sure what you need? Call and tell us what's happening.</p>
+    </div>
+    <div class="svc-list">
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 3 2.5 3 4"/></svg><h3>Furnace repair</h3><p>No heat, not enough heat, or a furnace that keeps shutting off. We find the problem and get your home warm again.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 15c1-1.5 2 0 3-1.5s2 0 3-1.5M8 7h8"/></svg><h3>Furnace replacement</h3><p>Old or failing furnace out, the right-sized new one in, with a clear quote before any work starts.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M4 12h16M4 17h10"/><circle cx="18" cy="7" r="2"/><circle cx="18" cy="17" r="2"/></svg><h3>Boilers and piping</h3><p>Boiler repair and clean re-piping, like the copper re-pipe in our before and after photos.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><h3>A/C repair</h3><p>Warm air, strange noises, short cycling or a unit that won't start. We fix it and tell you what went wrong.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="15" cy="13" r="4"/><path d="M6 10h3M6 14h3"/></svg><h3>A/C installation</h3><p>Central air and rooftop units, replaced or newly installed and sized to your building.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><h3>Tune-ups</h3><p>Furnace checks before winter and A/C checks before summer to catch problems early.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="work band pad" id="work">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Before and after</h2>
+      <p>Real jobs by Mukk's HVAC. Clean, tidy installs that are easy to service for years.</p>
+    </div>
+    <div class="pairs">
+      <figure class="pair">
+        <div class="duo">
+          <div class="shot"><img src="img/boiler-before.jpg" alt="Before: boiler with tangled tubing and wiring" loading="lazy"><b>Before</b></div>
+          <div class="shot after"><img src="img/boiler-after.jpg" alt="After: boiler re-piped in copper with a neat manifold" loading="lazy"><b>After</b></div>
+        </div>
+        <figcaption><h3>Boiler re-pipe</h3><p>Loose tubing replaced with clean copper piping.</p></figcaption>
+      </figure>
+      <figure class="pair">
+        <div class="duo">
+          <div class="shot"><img src="img/furnace-before.jpg" alt="Before: old furnace on a block base" loading="lazy"><b>Before</b></div>
+          <div class="shot after"><img src="img/furnace-after.jpg" alt="After: new furnace with new venting" loading="lazy"><b>After</b></div>
+        </div>
+        <figcaption><h3>Furnace replacement</h3><p>Old unit out, new furnace and venting in.</p></figcaption>
+      </figure>
+      <figure class="pair wide">
+        <div class="shot"><img src="img/rooftop-unit.jpg" alt="Rooftop heating and cooling unit installed with a metal duct cover" loading="lazy"></div>
+        <figcaption><h3>Rooftop unit install</h3><p>A packaged rooftop heating and cooling unit, set level with a sealed metal duct cover.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="area band pad" id="area">
+  <div class="wrap">
+    <div>
+      <h2>Based in Streamwood. Serving Chicagoland.</h2>
+      <p>We work in homes across the Chicago area. Don't see your town? Call 224-555-5767 and ask.</p>
+    </div>
+    <ul class="towns">
+      <li class="home">Streamwood</li><li>Bartlett</li><li>Hanover Park</li><li>Elgin</li><li>Schaumburg</li><li>Hoffman Estates</li><li>Chicago</li><li>All of Chicagoland</li>
+    </ul>
+  </div>
+</section>
+
+<section class="forms band pad" id="quote">
+  <div class="wrap">
+    <div class="panel">
+      <h2>Get a free quote</h2>
+      <p>Tell us what's going on and we'll get back to you. Need help right now? We're open 24 hours, call <a href="tel:+12245555767"><strong>224-555-5767</strong></a>.</p>
+      <form id="quoteForm" novalidate>
+        <div class="f"><label for="q-name">Name <i>*</i></label><input id="q-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="q-phone">Phone <i>*</i></label><input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div class="f"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
+        <div class="f"><label for="q-zip">ZIP code <i>*</i></label><input id="q-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required placeholder="60107"></div>
+        <div class="f full"><label for="q-addr">Street address</label><input id="q-addr" name="address" autocomplete="street-address"></div>
+        <div class="f"><label for="q-svc">What do you need? <i>*</i></label>
+          <select id="q-svc" name="service" required><option value="">Choose one</option><option>Furnace / heating repair</option><option>Furnace replacement</option><option>Boiler or piping work</option><option>A/C repair</option><option>A/C installation</option><option>Tune-up</option><option>Not sure</option></select></div>
+        <div class="f"><label for="q-age">Age of current system</label>
+          <select id="q-age" name="age"><option value="">Don't know</option><option>Under 5 years</option><option>5 to 10 years</option><option>10 to 15 years</option><option>Over 15 years</option><option>No system yet</option></select></div>
+        <div class="f full"><label>When works for you?</label>
+          <div class="chips">
+            <label><input type="radio" name="when" value="As soon as possible" checked>As soon as possible</label>
+            <label><input type="radio" name="when" value="This week">This week</label>
+            <label><input type="radio" name="when" value="Just planning">Just planning</label>
+          </div></div>
+        <div class="f full"><label for="q-msg">Describe the problem or project</label><textarea id="q-msg" name="details" placeholder="e.g. The furnace runs but the house won't get above 62 degrees."></textarea></div>
+        <button class="btn call" type="submit">Request my quote</button>
+      </form>
+      <div class="done" id="quoteDone" hidden></div>
+    </div>
+
+    <div class="panel" id="faq">
+      <h2>Questions</h2>
+      <details><summary>Do you work in my town?</summary><p>We're based in Streamwood and serve the Chicagoland area. Call 224-555-5767 or send a question below with your town and we'll confirm.</p></details>
+      <details><summary>Can I reach someone at night or on weekends?</summary><p>Yes. We're open 24 hours. Call 224-555-5767 any time to find out the earliest time we can come out.</p></details>
+      <details><summary>How much does a repair or new system cost?</summary><p>It depends on the problem and your system. Send a quote request with a few details, or call, and we'll give you a clear price before any work starts.</p></details>
+      <details><summary>Do you work on furnaces and boilers too?</summary><p>Yes. We repair, replace and tune up furnaces and boilers as well as air conditioners.</p></details>
+      <details><summary>Should I repair or replace my system?</summary><p>Age, repair cost and how well it heats or cools all matter. We'll look at your system and walk you through both options so you can decide.</p></details>
+      <details><summary>Are you licensed?</summary><p>Yes. Mukk's HVAC is licensed in the State of Illinois.</p></details>
+      <div class="ask">
+        <h3>Ask us anything</h3>
+        <p class="note" style="margin:6px 0 14px">Have a question about Mukk's HVAC? Send it and we'll reply.</p>
+        <form id="askForm" novalidate>
+          <div class="f"><label for="a-name">Name <i>*</i></label><input id="a-name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="a-contact">Phone or email <i>*</i></label><input id="a-contact" name="contact" required></div>
+          <div class="f full"><label for="a-msg">Your question <i>*</i></label><textarea id="a-msg" name="question" required></textarea></div>
+          <button class="btn line" type="submit">Send question</button>
+        </form>
+        <div class="done" id="askDone" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close band pad">
+  <div class="wrap">
+    <h2>No heat? No A/C? Call Mukk's.</h2>
+    <a href="tel:+12245555767">224-555-5767</a>
+  </div>
+</section>
+
+<footer class="band pad">
+  <div class="wrap">
+    <div><span class="flogo"><img src="img/logo.png" alt="Mukk's HVAC" width="134" height="64"></span><p>Heating, furnace, boiler and air conditioning service. Streamwood, Illinois, serving Chicagoland.</p></div>
+    <div><strong>Contact</strong><a href="tel:+12245555767">224-555-5767</a><br><a href="mailto:hello@mukkshvac.com">hello@mukkshvac.com</a></div>
+    <div><strong>Hours</strong>Open 24 hours<br>Licensed in Illinois</div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn call" href="tel:+12245555767"><svg><use href="#i-phone"/></svg>Call 224-555-5767</a>
+  <a class="btn line" href="#quote">Quote</a>
+</div>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const wire = (formId, doneId, title, again) => {
+    const form = document.getElementById(formId);
+    const done = document.getElementById(doneId);
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const zip = form.querySelector('#q-zip');
+      if (zip) zip.setCustomValidity(zip.value && !/^\d{5}$/.test(zip.value) ? 'Enter a 5-digit ZIP code' : '');
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const name = String(new FormData(form).get('name') || '');
+      done.innerHTML = '<h3>' + esc(title) + ', ' + esc(name.split(' ')[0]) + '.</h3>' +
+        '<p>Online requests aren\'t being received yet, so this message was not sent. Please call or email us and we\'ll help you right away.</p>' +
+        '<p>To reach us now, call <a href="tel:+12245555767"><strong>224-555-5767</strong></a> (24 hours) or email hello@mukkshvac.com.</p>' +
+        '<p><button class="btn line" type="button">' + esc(again) + '</button></p>';
+      done.querySelector('button').addEventListener('click', () => { form.reset(); done.hidden = true; form.hidden = false; form.querySelector('input').focus(); });
+      form.hidden = true; done.hidden = false; done.scrollIntoView({block:'nearest'});
+    });
+  };
+  wire('quoteForm', 'quoteDone', 'Thanks', 'Start another request');
+  wire('askForm', 'askDone', 'Thanks for asking', 'Ask another question');
+}
+</script>
+
+</body>
+</html>
