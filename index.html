@@ -1,8 +1,3 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mukk's HVAC</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Mukk's HVAC: 24-hour heating, furnace, boiler and air conditioning service in Streamwood, Illinois and across Chicagoland. Call 224-555-5767.">
@@ -136,10 +131,6 @@ footer a{color:#fff}
 @media(max-width:600px){.util .wrap{justify-content:center}.util .hide-s{display:none}header .btn .t{display:none}form{grid-template-columns:minmax(0,1fr)}.pairs,.svc-list,.towns{grid-template-columns:minmax(0,1fr)}.svc-list article:nth-child(n){padding:20px 0;border-left:0}footer .wrap{grid-template-columns:minmax(0,1fr)}.facts div{font-size:19px}.callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:3px solid var(--navy)}.callbar .btn{flex:1;min-height:52px;font-size:17px;padding:0 10px}body{padding-bottom:80px}}
 [hidden]{display:none!important}
 </style>
-<link rel="icon" href="img/logo.png">
-</head>
-<body>
-
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
@@ -322,7 +313,7 @@ footer a{color:#fff}
       if (!form.checkValidity()) { form.reportValidity(); return; }
       const name = String(new FormData(form).get('name') || '');
       done.innerHTML = '<h3>' + esc(title) + ', ' + esc(name.split(' ')[0]) + '.</h3>' +
-        '<p>Online requests aren\'t being received yet, so this message was not sent. Please call or email us and we\'ll help you right away.</p>' +
+        '<p>This is a preview of the website, so the form is not connected yet and nothing was sent.</p>' +
         '<p>To reach us now, call <a href="tel:+12245555767"><strong>224-555-5767</strong></a> (24 hours) or email hello@mukkshvac.com.</p>' +
         '<p><button class="btn line" type="button">' + esc(again) + '</button></p>';
       done.querySelector('button').addEventListener('click', () => { form.reset(); done.hidden = true; form.hidden = false; form.querySelector('input').focus(); });
@@ -333,6 +324,3 @@ footer a{color:#fff}
   wire('askForm', 'askDone', 'Thanks for asking', 'Ask another question');
 }
 </script>
-
-</body>
-</html>
